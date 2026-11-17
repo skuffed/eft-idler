@@ -1,0 +1,27 @@
+# Build output and environments
+.buildenv/
+build/
+dist/
+*.zip
+*.spec
+
+# Python
+__pycache__/
+*.pyc
+
+# Per-machine files the program creates next to itself
+config.json
+idler.log
+startup.log
+crash.log
+debug/
+.write_test
+
+# Old folder-with-Python build (superseded by build_exe.bat) and test leftovers
+runtime/
+libs/
+idler/
+package.bat
+build.bat
+tools/make_portable.py
+assets/icon_preview.png
