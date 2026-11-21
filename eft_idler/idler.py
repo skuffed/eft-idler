@@ -321,6 +321,7 @@ class Idler:
                 except _Restart as restart:
                     self._restart(restart.reason, restart.soft)
         except _Stop:
+            self._close_game_on_stop()
             self.log("Idler stopped")
             self._set(State.STOPPED, "Stopped", next_check_at=None)
         except Exception:
@@ -329,6 +330,17 @@ class Idler:
         finally:
             if self.cfg.monitor_off_when_idle:
                 session.monitor_on()
+
+    def _close_game_on_stop(self) -> None:
+        """Stop closes the game and the launcher, so the account can be started from another PC."""
+        if not self.cfg.close_on_stop:
+            return
+        self._set(State.STOPPED, "Closing the game and launcher", next_check_at=None)
+        self.log("Stopping: closing Escape from Tarkov and the launcher")
+        if game.kill(self.cfg.kill_processes, self.log):
+            self.log("Game and launcher closed")
+        else:
+            self.log("Some game processes are still running")
 
     def _ensure_dependencies(self) -> bool:
         """First launch on a new PC: make sure Windows can read English text (OCR); install it if not."""

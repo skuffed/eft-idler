@@ -42,6 +42,7 @@ every 10 minutes:  Character → Flea Market (wait for offers)
 ## Using it
 
 The window starts the idler automatically. Buttons: **Start/Stop**, **Pause (F8)**, **Check now**, **Restart game**.
+**Stop** also closes the game and the launcher (turn this off in Settings). Closing the window leaves them running.
 `F8` pauses and resumes from anywhere, which is the way to take your mouse back, because the idler clicks in the game
 window.
 
@@ -53,6 +54,7 @@ window.
 | Flea timeout (seconds) | 10 | How long offers get to appear |
 | Keep PC awake | on | Stops Windows sleeping while it runs |
 | Monitor off while idling | off | Turns the monitor off between checks |
+| Close game and launcher on Stop | on | Stop closes Tarkov, BattlEye and the launcher so the account can be started from another PC |
 | Always on top | off | |
 
 Settings are saved to `config.json` next to the exe. Advanced options (such as the profile card, `profile_card`, or the

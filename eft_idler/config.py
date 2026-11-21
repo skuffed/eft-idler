@@ -107,6 +107,7 @@ class Config:
 
     prevent_sleep: bool = True          # stop Windows sleeping while the idler runs
     monitor_off_when_idle: bool = False  # switch the monitor off between flea checks
+    close_on_stop: bool = True          # Stop also closes the game and launcher (frees the account for another PC)
 
     auto_start: bool = True
     always_on_top: bool = False

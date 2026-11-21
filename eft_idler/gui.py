@@ -224,6 +224,8 @@ class App:
                                  default_value=self.cfg.prevent_sleep, callback=self._apply_settings)
                 dpg.add_checkbox(label="Monitor off while idling", tag="cb_monitor",
                                  default_value=self.cfg.monitor_off_when_idle, callback=self._apply_settings)
+                dpg.add_checkbox(label="Close game and launcher on Stop", tag="cb_closestop",
+                                 default_value=self.cfg.close_on_stop, callback=self._apply_settings)
                 dpg.add_checkbox(label="Always on top", tag="cb_top",
                                  default_value=self.cfg.always_on_top, callback=self._apply_settings)
                 dpg.add_text("Administrator" if self._admin else "Standard user (cannot control an elevated game)",
@@ -250,6 +252,7 @@ class App:
         cfg.launcher_path = str(dpg.get_value("in_path")).strip().strip('"')
         cfg.prevent_sleep = bool(dpg.get_value("cb_awake"))
         cfg.monitor_off_when_idle = bool(dpg.get_value("cb_monitor"))
+        cfg.close_on_stop = bool(dpg.get_value("cb_closestop"))
         cfg.always_on_top = bool(dpg.get_value("cb_top"))
         self._power_dirty = True  # keep-awake must be (re)requested from the render thread
         if not cfg.monitor_off_when_idle:
